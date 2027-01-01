@@ -1,0 +1,1 @@
+<div class="social"><% for (const k of ['facebook','instagram','youtube']) { const u = safeUrl(site.social[k]); if (u) { %><a class="<%= k %>" href="<%= u %>" target="_blank" rel="noopener" aria-label="<%= k %>"><%- icon(k) %></a><% } else { %><span class="<%= k %>" title="Add your <%= k %> link in config/site.js"><%- icon(k) %></span><% } } %></div>

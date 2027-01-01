@@ -1,0 +1,4 @@
+<%- include('top') %><h1>Dashboard</h1><div class="cards">
+<% counts.forEach(c => { %><a class="card" href="/admin/leads/<%= c.t %>"><b><%= c.total %></b><span><%= c.t %> leads</span><small><%= c.fresh %> new</small></a><% }) %>
+<% content.forEach(c => { %><a class="card" href="/admin/<%= c.k %>"><b><%= c.n %></b><span><%= c.title %></span><small>Manage</small></a><% }) %>
+<a class="card" href="/admin/subscribers/export"><b><%= subs %></b><span>Newsletter subscribers</span><small>Download CSV</small></a></div></main></body></html>

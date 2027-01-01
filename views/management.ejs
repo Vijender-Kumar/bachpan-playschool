@@ -1,0 +1,1 @@
+<%- include('partials/top') %><section class="sec"><div class="wrap"><p class="kick c">The people behind the play</p><h1 class="c mid">Our Management</h1><div class="team"><% team.forEach(m => { %><article><%- pic(m.slot,'person',m.name) %><h2><%= m.name %></h2><p><%= m.role %></p></article><% }) %></div></div></section><%- include('partials/bottom') %>

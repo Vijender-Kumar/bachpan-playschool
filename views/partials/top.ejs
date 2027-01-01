@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<meta name="description" content="<%= locals.desc || site.description %>">
+<% if (!indexable) { %><meta name="robots" content="noindex"><% } %>
+<link rel="canonical" href="<%= siteUrl + path %>">
+<meta property="og:title" content="<%= title %>"><meta property="og:description" content="<%= locals.desc || site.description %>"><meta property="og:url" content="<%= siteUrl + path %>"><meta property="og:type" content="website">
+<% if (imageFor('share')) { %><meta property="og:image" content="<%= siteUrl + imageFor('share') %>"><% } %>
+<link rel="icon" href="<%= imageFor('favicon') || '/favicon.svg' %>">
+<link rel="stylesheet" href="/vendor/roboto/400.css"><link rel="stylesheet" href="/vendor/roboto/700.css"><link rel="stylesheet" href="/css/style.css?v=<%= v %>">
+<% if (gtmId) { %><script src="/js/gtm.js" data-id="<%= gtmId %>"></script><% } %>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap">
+  <a class="logo" href="/"><%- include('logo') %></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><%- icon('menu') %></button>
+  <nav id="nav" aria-label="Main"><% nav.forEach(([t,h]) => { %><a href="<%= h %>"<%- (h==='/' ? path==='/' : path.startsWith(h)) ? ' aria-current="page"' : '' %>><%= t %></a><% }) %></nav>
+  <%- include('social') %>
+</div></header>
+<%- include('side') %>
+<main id="main">

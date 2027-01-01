@@ -1,0 +1,1 @@
+<div class="reasons n<%= items.length %>"><% items.forEach(([i,t,d],k) => { %><article class="<%= k%2 ? 'red' : 'blue' %>"><span class="ring"><%- icon(i) %></span><h3><%= t %></h3><p><%= d %></p></article><% }) %></div>

@@ -1,0 +1,7 @@
+<%- include('top') %><h1><%= row.id ? 'Edit' : 'Add' %>: <%= t.title %></h1><% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form class="card edit" method="post" enctype="multipart/form-data" action="/admin/<%= t.key %>/<%= row.id || 'new' %>">
+<% t.fields.forEach(([n,label,req,type,options]) => { const v = row[n] ?? ''; %>
+<% if (type==='checkbox') { %><label class="check"><input type="checkbox" name="<%= n %>"<%- v ? ' checked' : '' %>> <%= label %></label>
+<% } else { %><label><%= label %><%= req ? ' *' : '' %>
+<% if (type==='textarea') { %><textarea name="<%= n %>" rows="14"><%= v %></textarea><% } else if (type==='select') { %><select name="<%= n %>"><% options.forEach(o => { %><option<%- o===v ? ' selected' : '' %>><%= o %></option><% }) %></select><% } else if (type==='image') { %><% if (v) { %><img src="<%= v %>" alt="Current image"><% } %><input type="file" name="image" accept="image/jpeg,image/png,image/webp"><% } else { %><input type="<%= type || 'text' %>" name="<%= n %>" value="<%= v %>"<%- req ? ' required' : '' %>><% } %></label><% } %><% }) %>
+<button>Save</button> <a href="/admin/<%= t.key %>">Cancel</a></form></main></body></html>

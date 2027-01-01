@@ -1,0 +1,10 @@
+<div class="side" aria-label="Quick actions">
+  <button data-panel="p-find" style="--c:#2b84b4"><%- icon('pin') %><span>Find School</span></button>
+  <button data-panel="p-admission" style="--c:#b95f12"><%- icon('file') %><span>Admissions</span></button>
+  <button data-panel="p-franchise" style="--c:#377f78"><%- icon('people') %><span>Franchise</span></button>
+  <% if (site.whatsapp) { %><a href="https://wa.me/<%= site.whatsapp %>?text=Hi" target="_blank" rel="noopener" style="--c:#56749f"><%- icon('chat') %><span>WhatsApp</span></a><% } %>
+</div>
+<dialog class="panel" id="p-find" aria-label="Find my school"><button class="x" data-close aria-label="Close"><%- icon('close') %></button><h2>Find my School</h2>
+  <form action="/locate-school"><label>City<select name="city" data-load="cities" required><option value="">Select City</option></select></label><button class="btn">Search</button></form></dialog>
+<% [['admission','Admission Enquiry'],['franchise','Franchise Enquiry']].forEach(([k,t]) => { %>
+<dialog class="panel" id="p-<%= k %>" aria-label="<%= t %>"><button class="x" data-close aria-label="Close"><%- icon('close') %></button><h2><%= t %></h2><%- include('form',{kind:k,uid:'side-'+k,one:true}) %></dialog><% }) %>

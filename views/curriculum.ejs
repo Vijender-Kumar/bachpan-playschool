@@ -1,0 +1,4 @@
+<%- include('partials/top') %><%- include('partials/banner',{slot:'curriculum',art:'hero3',heading:'Learning That Grows With Your Child'}) %>
+<section class="sec"><div class="wrap two"><div><p class="kick line">How we teach</p><h1>Our <em>SPROUT</em> Curriculum</h1><p><%= c.intro %></p><p>It is designed around NEP 2020 and NCF-FS 2022, so classroom play follows the national approach to early learning.</p></div><%- pic('curriculum-about','reading') %></div></section>
+<%- include('partials/hill') %><section class="sec tint"><div class="wrap"><h2 class="c mid">What SPROUT Stands For</h2><%- include('partials/icons',{items:c.layers}) %></div></section>
+<section class="sec"><div class="wrap"><h2 class="c mid">See It in Each Program</h2><div class="cards4"><% programs.forEach(p => { %><a class="pcard" href="/<%= p.slug %>" style="--c:<%= p.color %>"><%- pic('program-'+p.slug,p.slug) %><b><%= p.name %></b></a><% }) %></div></div></section><%- include('partials/bottom') %>

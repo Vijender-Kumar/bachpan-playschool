@@ -1,0 +1,6 @@
+<%- include('top') %><div class="bar"><h1>Leads</h1><a class="btn" href="/admin/leads/<%= type %>/export">Download CSV</a></div>
+<p class="tabs"><% types.forEach(t => { %><a href="/admin/leads/<%= t %>"<%- t===type ? ' class="on"' : '' %>><%= t %></a><% }) %></p>
+<% if (!leads.length) { %><p>No <%= type %> enquiries yet.</p><% } else { %><div class="scroll"><table><thead><tr><th>Date (UTC)</th><th>Contact</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody>
+<% leads.forEach(l => { %><tr><td><%= l.created_at %></td><td><b><%= l.name %></b><br><%= l.email %><br><%= l.mobile %></td><td><% for (const k in l.data) if (l.data[k] && k!=='consent') { %><div><small><%= k %>:</small> <% if (k==='resume') { %><a href="/admin/resume/<%= l.data[k] %>">Download</a><% } else { %><%= l.data[k] %><% } %></div><% } %></td>
+<td><form method="post" action="/admin/leads/<%= type %>/<%= l.id %>"><select name="status" aria-label="Status"><% statuses.forEach(s => { %><option<%- s===l.status ? ' selected' : '' %>><%= s %></option><% }) %></select> <button>Save</button></form></td>
+<td><form method="post" action="/admin/leads/<%= type %>/<%= l.id %>/delete" data-confirm="Delete this lead permanently?"><button class="danger">Delete</button></form></td></tr><% }) %></tbody></table></div><% } %></main><script src="/js/admin.js"></script></body></html>

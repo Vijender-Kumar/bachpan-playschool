@@ -1,0 +1,10 @@
+</main>
+<footer class="foot"><svg class="ft" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V20C300 0 500 50 760 34S1200 0 1440 24V60Z" fill="#dff3f9"/></svg>
+<div class="fb"><div class="wrap cols">
+  <div><a class="logo" href="/"><%- include('logo') %></a><p>With <%= site.stats[0].value %> branches across <%= site.stats[1].value %> cities, <%= site.name %> gives children a warm, playful and well-planned start to school life.</p></div>
+  <div><h2>Quick Links</h2><ul class="ql"><% quickLinks.forEach(([t,h]) => { %><li><a href="<%= h %>"><%= t %></a></li><% }) %></ul></div>
+  <div><h2>Our Contact Details</h2><ul class="ct"><li><%- icon('pin') %><span><%= site.address %></span></li><% site.phones.forEach(p => { %><li><%- icon('phone') %><a href="tel:<%= p %>"><%= p %></a></li><% }) %><li><%- icon('mail') %><a href="mailto:<%= site.email %>"><%= site.email %></a></li></ul></div>
+</div><p class="portals"><% site.portals.filter(p => safeUrl(p.url)).forEach(p => { %><a class="btn" href="<%= p.url %>"><%= p.label %></a><% }) %></p></div>
+<div class="grass" aria-hidden="true"><%- scenes.grass() %></div>
+<div class="copy"><div class="wrap"><span>Copyright &copy; <%= site.foundedYear < year ? site.foundedYear + ' - ' + year : year %> <%= site.legalName %></span><span class="follow">Follow us: <%- include('social') %></span></div></div></footer>
+<script src="/js/main.js?v=<%= v %>" defer></script></body></html>
